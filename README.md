@@ -2,6 +2,9 @@
 
 KernelSU-based RGB control center for RedMagic 11 Pro. Synchronizes logo, trigger and fan LEDs via AW22XXX LED driver; real-time management with WebUI.
 
+> [!NOTE]
+> Reported not working on RedMagic 11S Pro -LED hardware may differ.
+
 ## Why This Module?
 
 RedMagic hardware supports RGB effects, but the software is limited. This module directly accesses the AW22XXX LED driver to unlock the full potential of the hardware.
