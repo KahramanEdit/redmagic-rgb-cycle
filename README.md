@@ -1,19 +1,19 @@
-# RedMagic AW22XXX RGB Control Center
+# RedMagic RGB Control Center
 
-KernelSU-based RGB control center for RedMagic 11 Pro. Synchronizes logo, trigger and fan LEDs via AW22XXX LED driver; real-time management with WebUI.
+KernelSU-based RGB control center for RedMagic 11 Pro. Synchronizes logo, trigger and fan LEDs; real-time management with WebUI.
 
 > [!NOTE]
-> Reported not working on RedMagic 11S Pro -LED hardware may differ.
+> Reported not working on RedMagic 11S Pro — LED hardware may differ.
 
 ## Why This Module?
 
-RedMagic hardware supports RGB effects, but the software is limited. This module directly accesses the AW22XXX LED driver to unlock the full potential of the hardware.
+RedMagic hardware supports RGB effects, but the software is limited. This module takes control of the lighting hardware directly to unlock the full potential of the board.
 
 - 🎨 Synchronize three zones: Logo, trigger and fan LEDs cycle colors simultaneously.
-- ⚡ Independent per-zone control: Separate color palette and effect mode for each zone.
+- ⚡ Independent per-zone control: Separate color palette, effect mode and speed for each zone.
 - 🎮 Remap the GameSpace key: Configure the hardware switch to launch any app you choose.
 - ❄️ Liquid cooling pump synchronization: The pump automatically runs when LEDs are on, and stops when fully off.
-- 💾 Persistent settings: All configuration is stored under `/data/adb/`, preserved across reboots.
+- 💾 Persistent settings: All configuration is preserved across reboots.
 
 ## Features
 
@@ -55,7 +55,7 @@ Dropdown menu for selecting the active effect mode.
 
 ### GameSpace Key Remapping
 
-Detects the physical GameSpace switch, closes GameSpace and launches the selected app. Target app can be entered manually or selected from a list.
+Detects the physical GameSpace switch and launches the selected app (full activity names are supported too).
 
 ![GameSpace Key Assignment](screenshots/Mainui2.jpg)
 
@@ -79,7 +79,7 @@ Button to erase all configuration and restore default settings.
 
 ### Timeout Selection
 
-Battery protection timeout selector with 1, 5, 15, and 30 minute options.
+Battery protection timeout selector with 1, 5, 15 and 30 minute options.
 
 ![Timeout Selector](screenshots/Timeoutselector.jpg)
 
@@ -93,25 +93,14 @@ Battery protection timeout selector with 1, 5, 15, and 30 minute options.
 - ⌨️ Decimal precision speed input – Values like `0.10`, `0.15`, `0.12`, `0.25` are supported
 - 🖱️ Drag-and-drop color reordering – Only the selected zone's color order changes
 - 🎯 Zone-specific effect following – Detects the current system effect and blends it with the user's color sequence
-- ⏱️ Mandatory effect timings (when effect following is active):
-  - Breathing: `0.9 s`
-  - Continuous burn: `0.9 s`
-  - Blink: `0.3 s`
-  - Rapid blink: `0.1 s`
-  - Static lighting is exempt from these limits
-- 🔋 Battery protection timeout – Stops the RGB cycle after `1 / 5 / 15 / 30` minutes when the screen is off and idle
-
-![Timeout Selector](screenshots/Timeoutselector.jpg)
-
+- ⏱️ Effect timings are fixed while effect following is active; static lighting uses your own speed
+- 🔋 Battery protection timeout – Stops the cycle after `1 / 5 / 15 / 30` minutes when the screen is off and idle
 - 🛡️ Master priority rule – If an active scenario (game, music, charging) requires LEDs on, they always stay on
 - 💾 Profile management – Create, save, load and delete profiles for different use cases
-
-![Profile Management](screenshots/Mainui5.jpg)
-
 - 📤 Export – Backup current settings to internal storage
 - 📥 Import – Load configuration from the module's dedicated directory
 - 🔒 Config safety & fallback – Invalid or out-of-range values are automatically adapted to the default schema
-- 🔄 Instant save mechanism – Every change is written immediately and synchronously to all storage backends
+- 🔄 Instant save mechanism – Every change is written immediately
 - 🕒 3-second polling – Background service checks for config changes every 3 seconds and applies them instantly
 
 ## WebUI Usage
@@ -126,15 +115,12 @@ The WebUI includes:
   - Active / disabled color chips
   - Smart shuffle, random shuffle, reset, save buttons
   - Static color selection
+- RGB Loop Panel – reorder the cycle colors per zone and pick the fan colors
+- GameSpace remapping section:
+  - Manual entry of the target app (package or full activity name)
+  - Loading and searching the installed apps list
 
 ![WebUI Controls](screenshots/Mainui3.jpg)
-
-- GameSpace remapping section:
-  - Manual entry of target app package name
-  - Loading and searching installed apps list
-  - Selected target saved to `/data/adb/gamespace_target.txt`
-
-![GameSpace Remapping](screenshots/Mainui2.jpg)
 
 ## Installation
 
@@ -150,13 +136,13 @@ The WebUI includes:
 **IMPORTANT:** This module has only been tested on RedMagic 11 Pro.
 
 - It has not been tested on other RedMagic models or different brands.
-- Hardware paths and LED drivers may vary across generations; compatibility is unknown.
+- Lighting hardware may differ across generations; compatibility is unknown.
 
 ## Warning & Disclaimer
 
 **USE AT YOUR OWN RISK.**
 
-- This module directly interacts with low-level kernel sysfs nodes and hardware controllers.
+- This module interacts directly with low-level lighting hardware.
 - Installation and use may result in hardware damage, software corruption, system instability, or LED failure.
 - The developer is not responsible for any damage.
 - This project is intended for educational and research purposes only, not for malicious use.
