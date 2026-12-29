@@ -1,146 +1,168 @@
-# RedMagic RGB Control Center
+<div align="center">
 
-KernelSU-based RGB control center for RedMagic 11 Pro. Synchronizes logo, trigger and fan LEDs; real-time management with WebUI.
+# 🎮 RedMagic RGB Control Center
+
+**Full RGB control for RedMagic 11 Pro — all nine LEDs, per-LED colours, a looping cycle and a WebUI**
+
+[![Android](https://img.shields.io/badge/Android-16-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#)
+[![Device](https://img.shields.io/badge/Device-RedMagic%2011%20Pro%20(NX809J)-FF6C37?style=for-the-badge&logo=qualcomm&logoColor=white)](#)
+[![Module](https://img.shields.io/badge/Module-KernelSU%20%2F%20Magisk-8b5cf6?style=for-the-badge)](#)
+[![Status](https://img.shields.io/badge/Status-Active%20%2F%20Working-brightgreen?style=for-the-badge)](#)
+[![Version](https://img.shields.io/badge/Version-3.36-8A2BE2?style=for-the-badge)](#)
+[![Author](https://img.shields.io/badge/Author-Clenix%20%2F%20Kahraman-111827?style=for-the-badge)](https://github.com/KahramanEdit)
+
+</div>
+
+---
+
+## 📌 Overview
+
+**RedMagic RGB Control Center** is a KernelSU / Magisk module for the **RedMagic 11 Pro (NX809J, Android 16)**.
+It takes the LEDs away from the stock lighting app and gives you full control: every LED gets its own
+colour, a smooth looping cycle runs on the chip itself, and everything is managed from a WebUI inside
+the KernelSU manager.
 
 > [!NOTE]
-> Reported not working on RedMagic 11S Pro — LED hardware may differ.
+> Reported not working on RedMagic 11S Pro — the lighting hardware may differ.
 
-## Why This Module?
+---
 
-RedMagic hardware supports RGB effects, but the software is limited. This module takes control of the lighting hardware directly to unlock the full potential of the board.
+## 🎯 Why I Built This
 
-- 🎨 Synchronize three zones: Logo, trigger and fan LEDs cycle colors simultaneously.
-- ⚡ Independent per-zone control: Separate color palette, effect mode and speed for each zone.
-- 🎮 Remap the GameSpace key: Configure the hardware switch to launch any app you choose.
-- ❄️ Liquid cooling pump synchronization: The pump automatically runs when LEDs are on, and stops when fully off.
-- 💾 Persistent settings: All configuration is preserved across reboots.
+The stock app gives you a handful of scenes and one colour at a time. The hardware can do a lot more:
 
-## Features
+- The **9 LEDs** across the logo, the game text, both triggers and the four fan LEDs can be addressed
+  **individually**.
+- A **looping multi-colour cycle** is possible on the chip itself — so it doesn't blink, doesn't
+  flicker and doesn't need the CPU to keep rewriting anything.
+- Every LED can run **its own colour order**, so opposite LEDs never show the same colour at once.
 
-### Main Interface (Dark Mode)
+This module exposes all of that in a simple panel.
 
-The main interface in dark mode showing the synchronized RGB cycle across all three zones.
+---
 
-![Main Dark UI](screenshots/Mainuidark.jpg)
+## ✨ Features
 
-### Main Interface (Light Mode) & Per-Zone Speed Control
+| Feature | Description |
+|---|---|
+| **9 LEDs · 8 channels** | Logo, game text, left trigger, right trigger, fan top / right / bottom / left — tap one on the phone diagram and pick its colour |
+| **Per-LED colours** | Each LED keeps its own colour; a shared palette of eight colours is one tap away |
+| **Brightness** | 0 – 12 brightness slider |
+| **Loop mode** | Start / stop the cycle, switch between fast and slow, and check the current status |
+| **RGB Loop Panel** | A dedicated panel to set the colour **order** of every LED and pick the fan colours |
+| **Flicker-free cycle** | The colour loop runs inside the LED chip — it is not rewritten by software, so there is no blinking and no flicker |
+| **Fan rotation** | The four fan LEDs are offset so they show different colours on every step (a rotating look) |
+| **Colour picker** | Preset swatches or a custom colour (hue / saturation / value) for the fan slots |
+| **Screen-off & AOD** | Follows the screen state: lights stay off with the screen off (and don't get stuck dimmed under AOD) |
+| **System scene priority** | Charging, music, calls and lighting scenes always win over notifications; notifications are the lowest priority |
+| **Charging / music with screen off** | The whole cycle stays on for all LEDs when charging or playing music |
+| **Persistent settings** | Colours, brightness, order and speed are restored after every reboot |
+| **Liquid cooling pump** | The pump follows the lighting state — on while the LEDs are on, off when they are off |
 
-The light theme version of the interface with independent speed sliders for each zone.
+---
 
-![Main UI Light](screenshots/Mainuilight.jpg)
+## 🖼️ Screenshots
 
-### RGB Settings – Logo & Trigger
+**Main panel — 9 LEDs, 8 channels: tap an LED and pick a colour**
 
-Color and effect options for the Logo and Trigger zones.
+![Main panel](screenshots/main_panel.jpg)
 
-![RGB Settings](screenshots/Rgbsettings.jpg)
+**Colour settings — per-LED colours, brightness and mode**
 
-### RGB Settings – Fan
+![Colour settings](screenshots/colour_settings.jpg)
 
-Dedicated color palette for the Fan zone, including extended colors.
+**RGB Loop Panel — Body (logo, game text): colour order**
 
-![RGB Settings Fan](screenshots/Rgbsettingsfan.jpg)
+![Loop panel body](screenshots/loop_body.jpg)
 
-### Lighting Effects Panel
+**RGB Loop Panel — Triggers: colour order**
 
-Overview of available lighting effects such as Static, Breathing, Blink, and Rapid Blink.
+![Loop panel triggers](screenshots/loop_triggers.jpg)
 
-![Lighting Effects](screenshots/Lightingeffects.jpg)
+**RGB Loop Panel — Fan: four LEDs × four colour slots**
 
-### Effect Selection Dropdown
+![Loop panel fan](screenshots/loop_fan.jpg)
 
-Dropdown menu for selecting the active effect mode.
+**Fan colour picker — custom colour (hue / saturation / value)**
 
-![RGB Effect Selection](screenshots/Rgbeffectselection.jpg)
+![Colour picker](screenshots/colour_picker.jpg)
 
-### GameSpace Key Remapping
+**Fan colour picker — preset swatches**
 
-Detects the physical GameSpace switch and launches the selected app (full activity names are supported too).
+![Colour picker presets](screenshots/colour_picker_presets.jpg)
 
-![GameSpace Key Assignment](screenshots/Mainui2.jpg)
+🎥 Demo video: [screenshots/demo.mp4](screenshots/demo.mp4)
 
-### GameSpace App Search & Package Entry
+---
 
-Search installed apps and enter the target package name manually.
+## ⚙️ How It Works
 
-![GameSpace App Search](screenshots/Mainui4.jpg)
+- A small service and a guard run at boot. The guard watches the screen state and the system's
+  lighting scenes (charging, music, calls, notifications) and decides when the module owns the LEDs
+  and when it steps back.
+- The colour cycle itself is a **preset effect on the LED chip**: one setup at boot and the chip
+  rotates the colours by itself. No repeated writing, no flicker.
+- The **RGB Loop Panel** lets you change the colour order per LED; the panel builds your custom set
+  and keeps it across reboots, with a single press returning to the default layout.
+- Colours, brightness, mode and speed are stored in the module's own config and survive reboots.
 
-### Profile Management
+No system files are permanently modified. Disabling the module and rebooting returns the stock
+behaviour.
 
-Create, save, load and delete profiles for different use cases.
+---
 
-![Profile Management](screenshots/Mainui5.jpg)
+## 🚀 Installation
 
-### Reset & Factory Defaults
+1. Download the latest ZIP.
+2. Open **KernelSU** (or Magisk / APatch) → **Modules**.
+3. Tap **Install**, select the ZIP.
+4. Reboot.
+5. KernelSU → **Modules** → tap **RedMagic RGB Control Center** to open the WebUI.
 
-Button to erase all configuration and restore default settings.
+### Using the panel
 
-![Reset Section](screenshots/Mainui6.jpg)
+1. Tap an LED on the phone picture → pick a colour.
+2. Set the **brightness** (0–12).
+3. Start the **loop** and choose **fast** or **slow**.
+4. Want your own order? Open **RGB Döngü Paneli** → **Gövde / Tetikler / Fan** → tap two boxes to
+   swap, or use ◀ ▶ to shift → **Uygula**.
+5. **Sıfırla** returns everything to the defaults.
 
-### Timeout Selection
+---
 
-Battery protection timeout selector with 1, 5, 15 and 30 minute options.
+## 🧪 Tested On
 
-![Timeout Selector](screenshots/Timeoutselector.jpg)
+- RedMagic 11 Pro (NX809J) — REDMAGICOS 11, Android 16
 
-## New in v2.6 – Advanced Zone & Timeout Features
+---
 
-- 🌍 Language selection – English (default) and Turkish; translations managed via external language files
-- ⚡ Per-zone speed control – Fully independent of colors and of other zones
+## 📂 Repository Structure
 
-![Advanced Speed Control](screenshots/Mainuilight.jpg)
+```text
+redmagic-rgb-cycle/
+├── README.md
+├── LICENSE
+└── screenshots/
+```
 
-- ⌨️ Decimal precision speed input – Values like `0.10`, `0.15`, `0.12`, `0.25` are supported
-- 🖱️ Drag-and-drop color reordering – Only the selected zone's color order changes
-- 🎯 Zone-specific effect following – Detects the current system effect and blends it with the user's color sequence
-- ⏱️ Effect timings are fixed while effect following is active; static lighting uses your own speed
-- 🔋 Battery protection timeout – Stops the cycle after `1 / 5 / 15 / 30` minutes when the screen is off and idle
-- 🛡️ Master priority rule – If an active scenario (game, music, charging) requires LEDs on, they always stay on
-- 💾 Profile management – Create, save, load and delete profiles for different use cases
-- 📤 Export – Backup current settings to internal storage
-- 📥 Import – Load configuration from the module's dedicated directory
-- 🔒 Config safety & fallback – Invalid or out-of-range values are automatically adapted to the default schema
-- 🔄 Instant save mechanism – Every change is written immediately
-- 🕒 3-second polling – Background service checks for config changes every 3 seconds and applies them instantly
+The module ZIP is attached to the Releases page.
 
-## WebUI Usage
+---
 
-The WebUI includes:
+## 🛠️ Context
 
-- Mode selector (Loop / Static)
-- Speed slider (0.1 s – 6.0 s) with decimal input
-- Live preview circles for each zone
-- Zone tabs:
-  - Effect mode dropdown
-  - Active / disabled color chips
-  - Smart shuffle, random shuffle, reset, save buttons
-  - Static color selection
-- RGB Loop Panel – reorder the cycle colors per zone and pick the fan colors
-- GameSpace remapping section:
-  - Manual entry of the target app (package or full activity name)
-  - Loading and searching the installed apps list
+```text
+Device:    RedMagic 11 Pro (NX809J) · Android 16
+Root:      KernelSU / Magisk / APatch
+Interface: WebUI inside the module manager
+Author:    Clenix / Kahraman
+```
 
-![WebUI Controls](screenshots/Mainui3.jpg)
+---
 
-## Installation
+## ⚠️ Disclaimer & No Liability
 
-1. Download the ZIP file.
-2. Open the KernelSU app.
-3. Go to the Modules tab.
-4. Tap Install and select the ZIP file.
-5. Reboot your device.
-6. Open KernelSU → Modules → tap RedMagic RGB Control Center to open the WebUI.
-
-## Compatibility
-
-**IMPORTANT:** This module has only been tested on RedMagic 11 Pro.
-
-- It has not been tested on other RedMagic models or different brands.
-- Lighting hardware may differ across generations; compatibility is unknown.
-
-## Warning & Disclaimer
-
-**USE AT YOUR OWN RISK.**
+**Use at your own risk.**
 
 - This module interacts directly with low-level lighting hardware.
 - Installation and use may result in hardware damage, software corruption, system instability, or LED failure.
@@ -148,3 +170,14 @@ The WebUI includes:
 - This project is intended for educational and research purposes only, not for malicious use.
 
 Always take a backup before installing.
+
+> [!WARNING]
+> Running the liquid cooling pump or the LEDs at maximum for long periods shortens their lifespan.
+> Keep an eye on it if you use extreme settings all the time.
+
+---
+
+**Author:** Clenix / Kahraman ([KahramanEdit](https://github.com/KahramanEdit))
+*Built on-device in Termux ARM64*
+
+**Repository:** https://github.com/KahramanEdit/redmagic-rgb-cycle
