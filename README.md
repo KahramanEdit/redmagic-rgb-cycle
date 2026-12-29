@@ -100,7 +100,7 @@ This module exposes all of that in a simple panel.
 - A small service and a guard run at boot. The guard watches the screen state and the system's
   lighting scenes (charging, music, calls, notifications) and decides when the module owns the LEDs
   and when it steps back.
-- The colour cycle itself is a **preset effect on the LED chip**: one setup at boot and the chip
+- the colour cycle itself is a **preset animation on the LED chip**: one setup at boot and the chip
   rotates the colours by itself. No repeated writing, no flicker.
 - The **RGB Loop Panel** lets you change the colour order per LED; the panel builds your custom set
   and keeps it across reboots, with a single press returning to the default layout.
